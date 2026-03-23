@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Саши</title>
+    <style>
+        :root {
+            --bg: #120309;
+            --wine: #4a0e1e;
+            --rose: #ff4d6d;
+            --gold: #ffb703; /* Золотистый акцент для деталей */
+            --text: #ffe5ec;
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, var(--wine) 0%, var(--bg) 100%);
+            color: var(--text);
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow-x: hidden;
+            cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0iI2ZmNGQ2ZCI+PHBhdGggZD0iTTEwIDE4bC0xLjQ1LTEuMzJDMy40IDEyLjExIDAgOS4wMyAwIDUuMjUgMCAyLjIyIDIuMzkgMCA1LjQgMCA3LjExIDAgOC43Ni44MSAxMCAyLjA5IDExLjI0LjgxIDEyLjg5IDAgMTQuNiAwIDE3LjYxIDAgMjAgMi4yMiAyMCA1LjI1YzAgMy43OC0zLjQgNi44Ni04LjU1IDExLjQ0TDEwIDE4eiIvPjwvc3ZnPg=="), auto;
+        }
+
+        /* Эффект звездного неба */
+        #stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            margin: 80px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            padding: 60px 40px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 77, 109, 0.2);
+            box-shadow: 0 0 80px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        /* Красивая виньетка по углам */
+        .container::before {
+            content: '✿';
+            position: absolute;
+            top: 20px; left: 20px;
+            color: var(--rose);
+            opacity: 0.5;
+            font-size: 20px;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: var(--rose);
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: var(--soft-pink);
+            margin-bottom: 50px;
+            opacity: 0.8;
+        }
+
+        .letter-text {
+            line-height: 2;
+            font-size: 1.25em;
+            text-align: left;
+            margin-bottom: 50px;
+        }
+
+        .highlight { color: var(--rose); font-weight: bold; }
+
+        /* Блок от меня (разработчика) — Обещания */
+        .promises {
+            background: rgba(255, 77, 109, 0.05);
+            padding: 25px;
+            border-left: 3px solid var(--rose);
+            margin: 40px 0;
+            text-align: left;
+            border-radius: 0 20px 20px 0;
+        }
+
+        .promises h3 { color: var(--rose); margin-top: 0; }
+        .promises ul { list-style: '❤ '; padding-left: 20px; }
+        .promises li { margin-bottom: 10px; color: #fce4ec; }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: none;
+            border: 2px solid var(--rose);
+            color: var(--rose);
+            padding: 18px 35px;
+            border-radius: 40px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        button:hover {
+            background: var(--rose);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Галерея */
+        #gallery { display: none; margin-top: 60px; animation: slideUp 1s ease; }
+        
+        .photo-card {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .photo-card img {
+            width: 100%;
+            border-radius: 20px;
+            border: 8px solid rgba(255,255,255,0.05);
+            transition: 0.5s;
+        }
+
+        .photo-card:hover img { transform: rotate(-1deg) scale(1.02); }
+
+        .photo-caption {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: var(--rose);
+            font-style: italic;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Конфетти из сердечек */
+        .heart-particle {
+            position: fixed;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="stars"></canvas>
+
+    <div class="container">
+        <h1>Саша, прости меня...</h1>
+        <div class="subtitle">Ты — лучшее, что случалось в моей жизни</div>
+
+        <div class="letter-text">
+            Саш, я знаю, что порой бываю просто <span class="highlight">невыносимым</span>. Я часто ворчу, спорю из-за пустяков и мастерски довожу тебя до белого каления. Я осознаю: быть моим близким человеком — это огромный труд и терпение.
+
+            Я, возможно, не самый лучший парень на свете. У меня сложный характер, и я часто совершаю ошибки. Но я хочу, чтобы ты знала одну вещь: <span class="highlight">я безумно, до дрожи в руках тебя люблю</span>. Всё то «бесячее», что я делаю — это просто шум. А в тишине я бесконечно благодарен судьбе за то, что ты выбрала меня.
+        </div>
+
+        <div class="promises">
+            <h3>Мои маленькие обещания тебе:</h3>
+            <ul>
+                <li>Стараться слышать тебя раньше, чем начну спорить.</li>
+                <li>Обнимать тебя крепче, когда ты злишься.</li>
+                <li>Помнить, что твой покой важнее моей правоты.</li>
+                <li>Любить тебя так сильно, как только я умею — каждый день.</li>
+            </ul>
+        </div>
+
+        <div class="btn-group">
+            <button onclick="showGallery()">Наши моменты ❤️</button>
+            <button onclick="forgiveMe(this)">Простить его ✨</button>
+        </div>
+
+        <div id="gallery">
+            <div class="photo-card">
+                <img src="photo1.jpg" alt="Фото 1" onerror="this.src='https://via.placeholder.com'">
+                <div class="photo-caption">«Твоя улыбка — мой личный свет в темноте.»</div>
+            </div>
+            <div class="photo-card">
+                <img src="photo2.jpg" alt="Фото 2" onerror="this.src='https://via.placeholder.com'">
+                <div class="photo-caption">«Прости, что я такой дурак. Я очень стараюсь ради нас.»</div>
+            </div>
+            <h2 style="color: var(--rose);">Я всегда рядом. Твой. ❤️</h2>
+        </div>
+    </div>
+
+    <script>
+        // Звездное небо
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.onresize = resize;
+        resize();
+
+        for(let i=0; i<150; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 1.5,
+                opacity: Math.random(),
+                speed: 0.01 + Math.random() * 0.02
+            });
+        }
+
+        function drawStars() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            stars.forEach(s => {
+                ctx.fillStyle = `rgba(255, 255, 255, ${s.opacity})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+                ctx.fill();
+                s.opacity += s.speed;
+                if(s.opacity > 1 || s.opacity < 0) s.speed = -s.speed;
+            });
+            requestAnimationFrame(drawStars);
+        }
+        drawStars();
+
+        function showGallery() {
+            const g = document.getElementById('gallery');
+            g.style.display = 'block';
+            g.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function forgiveMe(btn) {
+            btn.innerHTML = "Спасибо, любимая! ❤️";
+            btn.style.background = "#ff4d6d";
+            btn.style.color = "white";
+            
+            for(let i=0; i<50; i++) {
+                setTimeout(() => {
+                    const p = document.createElement('div');
+                    p.className = 'heart-particle';
+                    p.innerHTML = ['❤️','💖','🌸','✨'][Math.floor(Math.random()*4)];
+                    p.style.left = Math.random() * 100 + 'vw';
+                    p.style.top = '-20px';
+                    p.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 3000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
